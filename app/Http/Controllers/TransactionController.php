@@ -12,7 +12,7 @@ class TransactionController extends Controller
     {
         // Ambil transaksi beserta data COA-nya, urutkan dari tanggal terbaru
         $transactions = Transaction::with('chartOfAccount')->orderBy('tanggal', 'desc')->get();
-        // Ambil semua COA untuk pilihan di dropdown form
+        // Ambil semua COA untuk pilihan di form dropdown
         $coas = ChartOfAccount::all();
         
         return view('transactions.index', compact('transactions', 'coas'));
@@ -27,6 +27,7 @@ class TransactionController extends Controller
             'credit' => 'nullable|numeric|min:0',
         ]);
 
+        // Jika kosong, anggap 0
         $debit = $request->debit ?? 0;
         $credit = $request->credit ?? 0;
 

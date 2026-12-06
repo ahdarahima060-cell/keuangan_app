@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Kategori</title>
-    <!-- Pakai Vue dari jsDelivr yang biasanya lebih lancar -->
     <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
-    
-    <!-- Ganti Tailwind dengan CSS manual (Offline) -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -22,77 +19,59 @@
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-        h1 {
+        /* Tambahan CSS untuk Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
             font-size: 24px;
         }
-        .btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            color: white;
-            font-weight: bold;
+        .btn-back {
             text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
         }
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+        
+        .btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: bold; text-decoration: none; }
         .btn-blue { background-color: #2563eb; }
         .btn-blue:hover { background-color: #1d4ed8; }
         .btn-green { background-color: #16a34a; margin-top: 10px; }
         .btn-green:hover { background-color: #15803d; }
         
-        .alert-success {
-            background-color: #dcfce7;
-            color: #166534;
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 16px;
-        }
-        .form-box {
-            background-color: #f9fafb;
-            padding: 16px;
-            border: 1px solid #e5e7eb;
-            border-radius: 4px;
-            margin-bottom: 20px;
-        }
-        .form-box input {
-            width: 100%;
-            padding: 8px;
-            margin: 8px 0 12px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
+        .alert-success { background-color: #dcfce7; color: #166534; padding: 12px; border-radius: 4px; margin-bottom: 16px; }
+        .form-box { background-color: #f9fafb; padding: 16px; border: 1px solid #e5e7eb; border-radius: 4px; margin-bottom: 20px; }
+        .form-box input { width: 100%; padding: 8px; margin: 8px 0 12px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
         th { background-color: #f3f4f6; }
         .text-center { text-align: center; }
     </style>
 </head>
 <body>
     <div id="app" class="container">
-        <h1>Master Kategori</h1>
+        <!-- HEADER BARU -->
+        <div class="header">
+            <h1>Master Kategori</h1>
+            <a href="/" class="btn-back">&larr; Kembali ke Dashboard</a>
+        </div>
 
-        <!-- Notifikasi -->
         @if(session('success'))
             <div class="alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Tombol (Vue) -->
         <button @click="showForm = !showForm" class="btn btn-blue">
             Tambah Kategori
         </button>
 
-        <!-- Form (Vue show/hide) -->
         <div v-show="showForm" class="form-box" style="margin-top: 15px;">
             <form action="/categories" method="POST">
                 @csrf
@@ -102,7 +81,6 @@
             </form>
         </div>
 
-        <!-- Tabel Data -->
         <table>
             <thead>
                 <tr>
@@ -121,7 +99,6 @@
         </table>
     </div>
 
-    <!-- Vue Script -->
     <script>
         const { createApp, ref } = Vue;
         createApp({ 
